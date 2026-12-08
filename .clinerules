@@ -1,0 +1,29 @@
+# Reglas del proyecto LabControl para Cline
+
+## Contexto
+- Proyecto integrador UBM (Avanzado III). Aplicación web para inventario y préstamo de equipos de laboratorio.
+- Antes de proponer cambios, lee: docs/01_ANALISIS_PROBLEMA.md, docs/matriz_actores.md, docs/PROPUESTA_ARQUITECTURA.MD, docs/PROPUESTA_STACK.MD y docs/PLAN_DESARROLLO.md.
+
+## Forma de trabajo
+- Trabaja una sola tarea del plan a la vez. No continúes con la siguiente sin autorización.
+- Antes de modificar archivos explica qué vas a cambiar y por qué.
+- Al terminar ejecuta `npm test` y reporta el resultado. Genera un informe en docs/informes/INFORME_<tarea>.md.
+- No generes código cuando se te pida solo análisis, arquitectura, stack o plan.
+
+## Stack aprobado (no cambiarlo sin justificación)
+- Backend: Node.js 20+, Express 5, ES Modules, Prisma 6, PostgreSQL 16, Zod 4, JWT, bcryptjs.
+- Frontend: React 19 + Vite + React Router 7, CSS propio.
+- Pruebas: Vitest + Supertest (backend/tests), colección Postman (postman/).
+
+## Convenciones del backend
+- Cada módulo en backend/src/modules/<modulo>/ con capas: *.routes.js → *.controller.js → *.service.js (+ *.schemas.js para Zod).
+- Las reglas de negocio van en el servicio, nunca en el controlador ni en el frontend.
+- Toda ruta usa `authenticate` y `authorize(...roles)` según docs/matriz_actores.md.
+- Los errores se lanzan con `AppError` (utils/AppError.js).
+- Todo cambio de estado relevante registra un movimiento con `registrarMovimiento()` dentro de la misma transacción.
+- Las fechas de préstamo son días (YYYY-MM-DD); usa `hoy()` de utils/fechas.js, nunca `new Date()` directo.
+
+## Seguridad
+- Nunca escribas credenciales reales en el código. Usa backend/.env (ignorado por Git) y actualiza .env.example.
+- Nunca devuelvas `passwordHash` en las respuestas.
+- No ejecutes `prisma migrate reset` ni comandos que borren datos sin autorización explícita.
