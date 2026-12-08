@@ -24,7 +24,7 @@ async function main() {
 
   const admin = await crearUsuario({ nombre: 'Administrador General', email: 'admin@labcontrol.edu', rol: 'ADMIN' });
   const encargado = await crearUsuario({ nombre: 'Laura Méndez (Encargada)', email: 'encargado@labcontrol.edu', rol: 'ENCARGADO' });
-  const docente = await crearUsuario({ nombre: 'Dr. Rogelio Ramírez', email: 'docente@labcontrol.edu', rol: 'DOCENTE' });
+  const docente = await crearUsuario({ nombre: 'Dr. Jorge Ramírez', email: 'docente@labcontrol.edu', rol: 'DOCENTE' });
   await crearUsuario({ nombre: 'Mtra. Ana Torres', email: 'docente2@labcontrol.edu', rol: 'DOCENTE' });
   const alumno = await crearUsuario({ nombre: 'Carlos Pérez', email: 'alumno@labcontrol.edu', matricula: 'A2024001', rol: 'ALUMNO' });
   const alumna = await crearUsuario({ nombre: 'María López', email: 'alumno2@labcontrol.edu', matricula: 'A2024002', rol: 'ALUMNO' });
