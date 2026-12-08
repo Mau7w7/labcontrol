@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -38,6 +41,14 @@ export function createApp() {
   app.use('/api/panel', panelRoutes);
 
   app.use('/api', notFoundHandler);
+
+  // Integración (T10): si existe el build del frontend, el backend lo sirve en el mismo puerto.
+  const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
+  if (existsSync(dist)) {
+    app.use(express.static(dist));
+    app.get('/{*ruta}', (req, res) => res.sendFile(path.join(dist, 'index.html')));
+  }
+
   app.use(errorHandler);
   return app;
 }

@@ -2,13 +2,13 @@
 // No borra nada: si ya hay usuarios, no hace cambios. Para empezar de cero: npm run db:reset
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { hoy } from '../src/utils/fechas.js';
 
 const prisma = new PrismaClient();
 const PASSWORD = 'LabControl123';
 
 const dias = (n) => {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
+  const d = hoy();
   d.setUTCDate(d.getUTCDate() + n);
   return d;
 };

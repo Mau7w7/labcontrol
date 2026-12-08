@@ -2,6 +2,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
+import { hoy } from '../src/utils/fechas.js';
 
 export const app = createApp();
 export const api = () => request(app);
@@ -66,8 +67,7 @@ export async function crearCatalogo(n = 5) {
 
 /** Fecha ISO (YYYY-MM-DD) a n días de hoy. */
 export function fecha(n) {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
+  const d = hoy();
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }

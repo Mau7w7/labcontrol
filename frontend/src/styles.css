@@ -49,6 +49,7 @@ a { color: var(--azul); }
 
 /* Botones y formularios */
 .btn {
+  text-decoration: none; display: inline-block;
   border: 1px solid transparent; background: var(--azul); color: #fff; padding: 8px 14px; border-radius: 8px;
   font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
@@ -79,6 +80,7 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bo
 th { background: #f1f5f9; font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .02em; color: #475569; }
 tr:last-child td { border-bottom: none; }
 tr.seleccionada td { background: var(--azul-claro); }
+td strong { white-space: nowrap; }
 .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 8px; }
 .tarjeta-dato { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; display: flex; flex-direction: column; }
 .tarjeta-valor { font-size: 1.8rem; font-weight: 700; }
