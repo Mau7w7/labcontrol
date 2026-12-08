@@ -1,0 +1,214 @@
+// Modelo de datos de LabControl (T02).
+// Documentación: docs/PROPUESTA_ARQUITECTURA.MD (diagrama entidad-relación).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  ALUMNO
+  DOCENTE
+  ENCARGADO
+  ADMIN
+}
+
+enum EstadoEquipo {
+  DISPONIBLE
+  PRESTADO
+  DANADO
+  BAJA
+}
+
+enum EstadoSolicitud {
+  PENDIENTE
+  AUTORIZADA
+  RECHAZADA
+  CANCELADA
+  ENTREGADA
+  DEVUELTA
+}
+
+enum CondicionEquipo {
+  BUENO
+  DANADO
+}
+
+enum EstadoReporte {
+  ABIERTO
+  RESUELTO
+}
+
+enum ResolucionDano {
+  REPARADO
+  BAJA
+}
+
+enum TipoMovimiento {
+  EQUIPO_ALTA
+  EQUIPO_EDICION
+  EQUIPO_BAJA
+  SOLICITUD_CREADA
+  SOLICITUD_AUTORIZADA
+  SOLICITUD_RECHAZADA
+  SOLICITUD_CANCELADA
+  ENTREGA
+  DEVOLUCION
+  DANO_REPORTADO
+  DANO_RESUELTO
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  matricula    String?  @unique
+  passwordHash String
+  rol          Rol      @default(ALUMNO)
+  activo       Boolean  @default(true)
+  creadoEn     DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  solicitudes            Solicitud[]   @relation("SolicitudAlumno")
+  solicitudesPorAutorizar Solicitud[]  @relation("SolicitudDocente")
+  entregasRealizadas     Solicitud[]   @relation("SolicitudEntrega")
+  recepcionesRealizadas  Solicitud[]   @relation("SolicitudRecepcion")
+  reportesDano           ReporteDano[] @relation("ReporteAutor")
+  reportesResueltos      ReporteDano[] @relation("ReporteResolutor")
+  movimientos            Movimiento[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          Int      @id @default(autoincrement())
+  nombre      String   @unique
+  descripcion String?
+  equipos     Equipo[]
+
+  @@map("categorias")
+}
+
+model Laboratorio {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @unique
+  ubicacion String?
+  equipos   Equipo[]
+
+  @@map("laboratorios")
+}
+
+model Equipo {
+  id            Int          @id @default(autoincrement())
+  codigo        String       @unique // código de inventario, p. ej. LAP-001
+  nombre        String
+  descripcion   String?
+  marca         String?
+  modelo        String?
+  numeroSerie   String?
+  estado        EstadoEquipo @default(DISPONIBLE)
+  categoriaId   Int
+  laboratorioId Int
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+
+  categoria    Categoria         @relation(fields: [categoriaId], references: [id])
+  laboratorio  Laboratorio       @relation(fields: [laboratorioId], references: [id])
+  solicitudes  SolicitudEquipo[]
+  reportesDano ReporteDano[]
+  movimientos  Movimiento[]
+
+  @@index([estado])
+  @@map("equipos")
+}
+
+model Solicitud {
+  id               Int             @id @default(autoincrement())
+  alumnoId         Int
+  docenteId        Int
+  motivo           String
+  fechaInicio      DateTime        @db.Date
+  fechaFin         DateTime        @db.Date
+  estado           EstadoSolicitud @default(PENDIENTE)
+  motivoRechazo    String?
+  fechaResolucion  DateTime?       // autorización o rechazo
+  entregadoPorId   Int?
+  fechaEntrega     DateTime?
+  recibidoPorId    Int?
+  fechaDevolucion  DateTime?
+  observaciones    String?
+  creadoEn         DateTime        @default(now())
+  actualizadoEn    DateTime        @updatedAt
+
+  alumno       Usuario           @relation("SolicitudAlumno", fields: [alumnoId], references: [id])
+  docente      Usuario           @relation("SolicitudDocente", fields: [docenteId], references: [id])
+  entregadoPor Usuario?          @relation("SolicitudEntrega", fields: [entregadoPorId], references: [id])
+  recibidoPor  Usuario?          @relation("SolicitudRecepcion", fields: [recibidoPorId], references: [id])
+  equipos      SolicitudEquipo[]
+  reportesDano ReporteDano[]
+  movimientos  Movimiento[]
+
+  @@index([estado])
+  @@index([alumnoId])
+  @@index([docenteId])
+  @@map("solicitudes")
+}
+
+model SolicitudEquipo {
+  solicitudId         Int
+  equipoId            Int
+  condicionDevolucion CondicionEquipo?
+  observaciones       String?
+
+  solicitud Solicitud @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  equipo    Equipo    @relation(fields: [equipoId], references: [id])
+
+  @@id([solicitudId, equipoId])
+  @@map("solicitud_equipos")
+}
+
+model ReporteDano {
+  id              Int             @id @default(autoincrement())
+  equipoId        Int
+  solicitudId     Int?
+  reportadoPorId  Int
+  descripcion     String
+  estado          EstadoReporte   @default(ABIERTO)
+  resolucion      ResolucionDano?
+  notasResolucion String?
+  resueltoPorId   Int?
+  fechaResolucion DateTime?
+  creadoEn        DateTime        @default(now())
+
+  equipo       Equipo     @relation(fields: [equipoId], references: [id])
+  solicitud    Solicitud? @relation(fields: [solicitudId], references: [id])
+  reportadoPor Usuario    @relation("ReporteAutor", fields: [reportadoPorId], references: [id])
+  resueltoPor  Usuario?   @relation("ReporteResolutor", fields: [resueltoPorId], references: [id])
+
+  @@index([estado])
+  @@map("reportes_dano")
+}
+
+// Historial inmutable (RN14): solo se insertan registros, nunca se editan ni borran.
+model Movimiento {
+  id          Int            @id @default(autoincrement())
+  tipo        TipoMovimiento
+  descripcion String
+  usuarioId   Int
+  equipoId    Int?
+  solicitudId Int?
+  creadoEn    DateTime       @default(now())
+
+  usuario   Usuario    @relation(fields: [usuarioId], references: [id])
+  equipo    Equipo?    @relation(fields: [equipoId], references: [id])
+  solicitud Solicitud? @relation(fields: [solicitudId], references: [id])
+
+  @@index([equipoId])
+  @@index([solicitudId])
+  @@index([creadoEn])
+  @@map("movimientos")
+}
