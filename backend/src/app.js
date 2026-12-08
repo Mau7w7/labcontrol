@@ -9,6 +9,7 @@ import usuariosRoutes from './modules/usuarios/usuarios.routes.js';
 import { categoriasRoutes, laboratoriosRoutes } from './modules/catalogo/catalogo.routes.js';
 import equiposRoutes from './modules/equipos/equipos.routes.js';
 import solicitudesRoutes from './modules/solicitudes/solicitudes.routes.js';
+import prestamosRoutes from './modules/prestamos/prestamos.routes.js';
 
 export function createApp() {
   const app = express();
@@ -28,6 +29,7 @@ export function createApp() {
   app.use('/api/laboratorios', laboratoriosRoutes);
   app.use('/api/equipos', equiposRoutes);
   app.use('/api/solicitudes', solicitudesRoutes);
+  app.use('/api/prestamos', prestamosRoutes);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
