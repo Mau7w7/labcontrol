@@ -1,0 +1,19 @@
+# Base de datos PostgreSQL para desarrollo.
+# Uso: docker compose up -d db
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: labcontrol-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: labcontrol
+      POSTGRES_PASSWORD: labcontrol
+      POSTGRES_DB: labcontrol
+    ports:
+      - "5432:5432"
+    volumes:
+      - labcontrol-data:/var/lib/postgresql/data
+      - ./backend/prisma/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+
+volumes:
+  labcontrol-data:
