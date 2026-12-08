@@ -10,6 +10,9 @@ import { categoriasRoutes, laboratoriosRoutes } from './modules/catalogo/catalog
 import equiposRoutes from './modules/equipos/equipos.routes.js';
 import solicitudesRoutes from './modules/solicitudes/solicitudes.routes.js';
 import prestamosRoutes from './modules/prestamos/prestamos.routes.js';
+import danosRoutes from './modules/danos/danos.routes.js';
+import historialRoutes from './modules/historial/historial.routes.js';
+import panelRoutes from './modules/panel/panel.routes.js';
 
 export function createApp() {
   const app = express();
@@ -30,6 +33,9 @@ export function createApp() {
   app.use('/api/equipos', equiposRoutes);
   app.use('/api/solicitudes', solicitudesRoutes);
   app.use('/api/prestamos', prestamosRoutes);
+  app.use('/api/danos', danosRoutes);
+  app.use('/api/historial', historialRoutes);
+  app.use('/api/panel', panelRoutes);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);

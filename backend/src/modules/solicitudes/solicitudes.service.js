@@ -92,7 +92,17 @@ export async function listar({ estado, atrasadas, alumnoId, equipoId }, usuario)
 
 /** Obtiene una solicitud verificando que el usuario tenga derecho a verla. */
 export async function obtener(id, usuario) {
-  const solicitud = await prisma.solicitud.findUnique({ where: { id }, include: includeSolicitud });
+  const solicitud = await prisma.solicitud.findUnique({
+    where: { id },
+    include: {
+      ...includeSolicitud,
+      // Seguimiento de la solicitud para quien tiene derecho a verla
+      movimientos: {
+        select: { id: true, tipo: true, descripcion: true, creadoEn: true, usuario: { select: { nombre: true, rol: true } } },
+        orderBy: { id: 'asc' },
+      },
+    },
+  });
   if (!solicitud) throw AppError.notFound('Solicitud no encontrada');
   if (usuario.rol === 'ALUMNO' && solicitud.alumnoId !== usuario.id) throw AppError.forbidden('Esta solicitud no es tuya');
   if (usuario.rol === 'DOCENTE' && solicitud.docenteId !== usuario.id) {
