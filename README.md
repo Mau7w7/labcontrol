@@ -15,7 +15,7 @@ Proyecto Integrador · Desarrollo de aplicaciones para internet Avanzado III · 
 
 ## Stack
 
-Node.js 20+ · Express 5 · Prisma 6 · PostgreSQL 16 · React 19 + Vite · JWT · Zod · Vitest + Supertest · Postman · Docker Compose (solo base de datos). La justificación está en [docs/PROPUESTA_STACK.MD](docs/PROPUESTA_STACK.MD).
+Node.js 22+ · Express 5 · Prisma 6 · PostgreSQL 16 · React 19 + Vite · JWT · Zod · Vitest + Supertest · Postman · Docker Compose (solo base de datos). La justificación está en [docs/PROPUESTA_STACK.MD](docs/PROPUESTA_STACK.MD).
 
 Arquitectura: monolito modular por capas (cliente React + API REST). Ver [docs/PROPUESTA_ARQUITECTURA.MD](docs/PROPUESTA_ARQUITECTURA.MD).
 
@@ -23,7 +23,7 @@ Arquitectura: monolito modular por capas (cliente React + API REST). Ver [docs/P
 
 ### 1. Requisitos
 
-- [Node.js](https://nodejs.org) 20.19 o superior (`node -v`).
+- [Node.js](https://nodejs.org) 22 LTS o superior (`node -v` debe mostrar v22.12 o mayor).
 - PostgreSQL 16, de una de estas dos formas:
   - **Opción A (recomendada):** [Docker Desktop](https://www.docker.com/products/docker-desktop/).
   - **Opción B:** PostgreSQL instalado en tu equipo ([descarga](https://www.postgresql.org/download/)).

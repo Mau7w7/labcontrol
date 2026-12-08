@@ -12,7 +12,7 @@
 | NestJS | Estructura por módulos ya definida, TypeScript, inyección de dependencias. | Curva de aprendizaje mayor (decoradores, DI) y más código repetitivo. |
 | Spring Boot | Robusto, tipado fuerte, JPA. | Requiere Java + Maven/Gradle; más pesado y otro lenguaje distinto al del frontend. |
 
-**Elegido: Node.js 20+ con Express 5.** Un solo lenguaje en todo el proyecto y la estructura modular la definimos nosotros en la arquitectura.
+**Elegido: Node.js 22+ con Express 5.** Un solo lenguaje en todo el proyecto y la estructura modular la definimos nosotros en la arquitectura.
 
 ### Base de datos: PostgreSQL vs MySQL
 
@@ -60,7 +60,7 @@
 
 | Capa | Tecnología | Versión | Función |
 |------|-----------|---------|---------|
-| Lenguaje | JavaScript (ES Modules) | Node.js 20+ | Mismo lenguaje en cliente y servidor. |
+| Lenguaje | JavaScript (ES Modules) | Node.js 22+ | Mismo lenguaje en cliente y servidor. |
 | Servidor | Express | 5.x | API REST. |
 | ORM | Prisma | 6.x | Modelo, migraciones y acceso a datos. |
 | Base de datos | PostgreSQL | 16 | Persistencia transaccional. |

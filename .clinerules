@@ -11,7 +11,7 @@
 - No generes código cuando se te pida solo análisis, arquitectura, stack o plan.
 
 ## Stack aprobado (no cambiarlo sin justificación)
-- Backend: Node.js 20+, Express 5, ES Modules, Prisma 6, PostgreSQL 16, Zod 4, JWT, bcryptjs.
+- Backend: Node.js 22+, Express 5, ES Modules, Prisma 6, PostgreSQL 16, Zod 4, JWT, bcryptjs.
 - Frontend: React 19 + Vite + React Router 7, CSS propio.
 - Pruebas: Vitest + Supertest (backend/tests), colección Postman (postman/).
 

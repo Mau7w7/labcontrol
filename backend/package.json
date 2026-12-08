@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=20.19" },
+  "engines": { "node": ">=22.12" },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "start": "node --env-file-if-exists=.env src/server.js",
