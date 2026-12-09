@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabControl: lo que falta</title>
+<meta name="claude:search" content="Guía paso a paso en español para terminar el proyecto integrador LabControl: acceso a GitHub, correr la app, instalar Cline, ejecutar las fases 1 a 8 con prompts listos para copiar, exportar la evidencia, hacer commits y preparar la exposición. Es una lista de verificación con casillas que guardan el avance y botones para copiar comandos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide, clear and direct, written to a classmate
+   IDEA a lab protocol sheet: numbered stations, each with materials, steps and a sign-off box
+   PICTURE the route of 10 stations across the top band, filling as boxes are ticked
+   COLOUR oxford blue band, white panels, magenta for what is pending and the progress
+   TYPE Red Hat Display + Red Hat Text, Red Hat Mono for commands
+   LAYOUT band with title + route; below, sticky station index at left and protocol at right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1630,#e8ecf7);--soft:light-dark(#4a5470,#a9b3cc);--band:#0b1f4b;--panel:light-dark(#f3f5fa,#0f1b3d);--line:light-dark(#d9deea,#24325a);--acc:#e0115f;--ok:light-dark(#0a7a4f,#3fd69a);--code:light-dark(#0b1f4b,#050b1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance;max-width:20ch}
+.lead{color:#c9d3ee;max-width:66ch;margin:14px 0 0;font-size:17px}
+.lead b{color:#fff}
+.route{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.route a{display:block;color:#fff;text-decoration:none;border-top:6px solid #2a3f73;padding-top:10px;font-size:13.5px;line-height:1.25}
+.route a.done{border-color:var(--acc)}
+.route a span{display:block;font-family:"Red Hat Display";font-size:22px;font-weight:800}
+.meter{margin-top:22px;display:flex;align-items:center;gap:14px;font-weight:700}
+.meter .bar{flex:1;max-width:420px;height:10px;background:#2a3f73;border-radius:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto}
+nav.idx{position:sticky;top:24px;align-self:start;font-size:15px}
+nav.idx a{display:block;color:var(--soft);text-decoration:none;padding:6px 0 6px 12px;border-left:3px solid var(--line)}
+nav.idx a:hover{color:var(--ink);border-color:var(--acc)}
+section.st{padding:8px 0 40px;border-bottom:1px solid var(--line);margin-bottom:36px}
+section.st:last-child{border:0}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sh .n{font-family:"Red Hat Display";font-weight:800;font-size:44px;color:var(--acc);line-height:1}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:19px;margin:24px 0 8px}
+.who{color:var(--soft);margin:0 0 14px}
+p{margin:10px 0;max-width:72ch}
+a{color:var(--acc)}
+.task{list-style:none;padding:0;margin:12px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.task input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.task label{cursor:pointer}
+.task li.on label{color:var(--soft);text-decoration:line-through}
+.cmd{position:relative;margin:12px 0}
+pre{background:var(--code);color:#e8ecf7;border-radius:8px;padding:16px 16px 16px 16px;margin:0;font:14px/1.55 "Red Hat Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre}
+pre.prompt{white-space:pre-wrap;font:15px/1.6 "Red Hat Text",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--acc);padding-right:96px}
+.copy{position:absolute;top:8px;right:8px;font:600 13px "Red Hat Text";background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer}
+.copy:focus-visible,.task input:focus-visible,select:focus-visible{outline:3px solid #ffb3cd;outline-offset:2px}
+code{font:14px "Red Hat Mono",monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0;max-width:72ch}
+.note.warn{border-left:5px solid var(--acc)}
+.q{margin:8px 0;padding-left:20px}
+.q li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft)}
+.ok{color:var(--ok);font-weight:700;white-space:nowrap}.pend{color:var(--acc);font-weight:700;white-space:nowrap}
+select{font:16px "Red Hat Text";padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}nav.idx{display:none}.route{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+@media(max-width:600px){.route a{font-size:12.5px}.route a span{font-size:18px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--soft)}pre.prompt{padding-right:16px;padding-top:52px}}
+@media(prefers-reduced-motion:reduce){.meter .bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>LabControl: lo que falta para entregar</h1>
+<p class="lead">La app, los documentos de las fases 1 a 5, las pruebas y el repo en GitHub <b>ya están hechos</b>. Lo que falta es lo que el profe quiere ver de ustedes: <b>usar Cline de verdad en cada fase, guardar esa evidencia, que los dos tengan commits y preparar la exposición</b>. Sigue las estaciones en orden y palomea cada paso; tu avance se guarda en este navegador.</p>
+<ol class="route" id="route"></ol>
+<div class="meter"><span id="pct">0 %</span><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div>
+</div></header>
+
+<div class="band"><div class="grid">
+<nav class="idx" id="idx" aria-label="Estaciones"></nav>
+<main id="main">
+
+<section class="st" id="e1" data-t="GitHub">
+<div class="sh"><span class="n">1</span><h2>Entrar al repo en GitHub</h2></div>
+<p class="who">Quién: Mau invita, el compañero acepta. 5 minutos.</p>
+<ul class="task">
+<li><input type="checkbox" id="c1a"><label for="c1a"><b>Mau:</b> abre <a href="https://github.com/Mau7w7/labcontrol/settings/access">github.com/Mau7w7/labcontrol → Settings → Collaborators</a>, da <b>Add people</b> y escribe el usuario de GitHub del compañero.</label></li>
+<li><input type="checkbox" id="c1b"><label for="c1b"><b>Compañero:</b> acepta la invitación desde el correo de GitHub o en <a href="https://github.com/Mau7w7/labcontrol/invitations">github.com/Mau7w7/labcontrol/invitations</a>.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e2" data-t="Herramientas">
+<div class="sh"><span class="n">2</span><h2>Instalar las herramientas</h2></div>
+<p class="who">Quién: el compañero (Mau ya las tiene). 20 minutos.</p>
+<ul class="task">
+<li><input type="checkbox" id="c2a"><label for="c2a"><a href="https://nodejs.org">Node.js 22 LTS</a> o mayor. Comprueba con <code>node -v</code> (debe decir v22.12 o más).</label></li>
+<li><input type="checkbox" id="c2b"><label for="c2b"><a href="https://git-scm.com/downloads">Git</a> y <a href="https://code.visualstudio.com">VS Code</a>.</label></li>
+<li><input type="checkbox" id="c2c"><label for="c2c"><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>, abierto (la ballena debe estar en verde). Es la forma más fácil de tener PostgreSQL.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e3" data-t="Clonar">
+<div class="sh"><span class="n">3</span><h2>Clonar y configurar Git</h2></div>
+<p class="who">Quién: el compañero. Usa el mismo correo de tu cuenta de GitHub para que tus commits salgan a tu nombre (el curso pide que cada integrante participe).</p>
+<div class="cmd"><pre>git clone https://github.com/Mau7w7/labcontrol.git
+cd labcontrol
+git config user.name "Tu Nombre"
+git config user.email "el-correo-de-tu-github@ejemplo.com"
+code .</pre></div>
+<ul class="task">
+<li><input type="checkbox" id="c3a"><label for="c3a">Clonado y abierto en VS Code.</label></li>
+<li><input type="checkbox" id="c3b"><label for="c3b"><code>git config</code> hecho con tu nombre y correo.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e4" data-t="Correr la app">
+<div class="sh"><span class="n">4</span><h2>Correr la app</h2></div>
+<p class="who">Quién: el compañero. En la terminal de VS Code (<code>Ctrl + ñ</code> o Terminal → New Terminal).</p>
+<h3>4.1 Dependencias</h3>
+<div class="cmd"><pre>npm run install:all</pre></div>
+<h3>4.2 Base de datos en Docker</h3>
+<p>Usamos el puerto <b>5433</b> porque si tienes un PostgreSQL instalado en Windows ya ocupa el 5432 (le pasó a Mau). Así no chocan.</p>
+<div class="cmd"><pre>docker run --name labcontrol-db -e POSTGRES_USER=labcontrol -e POSTGRES_PASSWORD=labcontrol -e POSTGRES_DB=labcontrol -p 5433:5432 -d postgres:16-alpine
+docker exec labcontrol-db psql -U labcontrol -c "CREATE DATABASE labcontrol_test;"</pre></div>
+<p>Si el segundo comando dice que no se puede conectar, espera 5 segundos y repítelo (PostgreSQL tarda en arrancar). Otro día, para volver a encenderla: <code>docker start labcontrol-db</code>.</p>
+<h3>4.3 Archivo .env</h3>
+<div class="cmd"><pre>copy backend\.env.example backend\.env</pre></div>
+<p>Abre <code>backend/.env</code> y en las dos líneas <code>DATABASE_URL</code> y <code>DATABASE_URL_TEST</code> cambia <code>localhost:5432</code> por <code>localhost:5433</code>. Este archivo nunca se sube a Git.</p>
+<h3>4.4 Tablas, datos, pruebas y arranque</h3>
+<div class="cmd"><pre>npm run db:setup
+npm test
+npm run dev</pre></div>
+<p><code>npm test</code> debe decir <b>52 passed</b>. Luego abre <a href="http://localhost:5173">http://localhost:5173</a>. En el login hay botones con las cuentas de prueba (contraseña <code>LabControl123</code>).</p>
+<ul class="task">
+<li><input type="checkbox" id="c4a"><label for="c4a">Base de datos encendida en Docker (puerto 5433) y <code>.env</code> ajustado.</label></li>
+<li><input type="checkbox" id="c4b"><label for="c4b"><code>npm test</code> → 52 passed.</label></li>
+<li><input type="checkbox" id="c4c"><label for="c4c">Hice el recorrido: alumno pide equipo → docente autoriza → encargado entrega y recibe. Así entiendes lo que vas a defender.</label></li>
+</ul>
+<div class="note"><b>Errores comunes.</b> <code>P1001 Can't reach database</code>: Docker apagado o el puerto en <code>.env</code> no es 5433. <code>P1000 Authentication failed</code>: usuario o contraseña distintos. <code>labcontrol_test does not exist</code>: falta el segundo comando de 4.2.</div>
+</section>
+
+<section class="st" id="e5" data-t="Instalar Cline">
+<div class="sh"><span class="n">5</span><h2>Instalar y configurar Cline</h2></div>
+<p class="who">Quién: los dos, cada uno en su computadora. Cline es un agente dentro de VS Code: lee el proyecto, propone cambios y ejecuta comandos, pero <b>pide permiso para cada acción</b>.</p>
+<ul class="task">
+<li><input type="checkbox" id="c5a"><label for="c5a">VS Code → Extensiones (<code>Ctrl + Shift + X</code>) → busca <b>Cline</b> → <b>Install</b>. Aparece su ícono en la barra lateral izquierda.</label></li>
+<li><input type="checkbox" id="c5b"><label for="c5b">Abre Cline → engrane ⚙ → <b>API Provider: Cline</b> → <b>Sign In</b> (crea la cuenta con Google o GitHub).</label></li>
+<li><input type="checkbox" id="c5c"><label for="c5c">En <b>Model</b>, elige uno con la etiqueta <b>FREE</b>. Los modelos gratis cambian cada cierto tiempo y tienen cuota limitada; si se acaba, cambia a otro FREE o usa Ollama (lo menciona el curso para consultas sencillas).</label></li>
+<li><input type="checkbox" id="c5d"><label for="c5d">Ubica el interruptor <b>Plan / Act</b> abajo del cuadro de texto. <b>Plan</b>: solo platica y propone, no toca archivos. <b>Act</b>: puede crear y editar archivos (te pide aprobar cada cambio).</label></li>
+<li><input type="checkbox" id="c5e"><label for="c5e">Deja <b>apagado</b> el auto-approve. Lee cada propuesta antes de dar <b>Approve</b>; eso es justo lo que evalúa el profe.</label></li>
+</ul>
+<div class="note">El repo ya trae un archivo <code>.clinerules</code> en la raíz. Cline lo lee solo y así sabe el stack, las convenciones y que debe trabajar una tarea a la vez.</div>
+</section>
+
+<section class="st" id="e6" data-t="Fases 1 a 5">
+<div class="sh"><span class="n">6</span><h2>Fases 1 a 5 con Cline</h2></div>
+<p class="who">Quién: repártanse las fases (abajo hay una sugerencia). Modo <b>Plan</b>. Una tarea nueva de Cline por fase (botón <b>+</b> arriba en el panel).</p>
+<div class="note warn"><b>La trampa a evitar.</b> Los documentos ya existen en <code>docs/</code>. Si Cline los lee, solo los va a copiar y la evidencia no vale. Por eso cada prompt le pide <b>no leer docs/</b> y guardar su respuesta en <code>docs/cline/</code>. Después ustedes comparan su propuesta con la nuestra y anotan en qué coincidió, qué le faltó y qué decidieron. Esa comparación es la parte que más valora el curso: "no deben aceptar automáticamente la respuesta de Cline".</div>
+<div id="fases"></div>
+</section>
+
+<section class="st" id="e7" data-t="Fase 6">
+<div class="sh"><span class="n">7</span><h2>Fase 6: revisión de cada tarea con Cline</h2></div>
+<p class="who">Quién: los dos, repartiendo tareas. Modo <b>Plan</b> para revisar; <b>Act</b> solo si deciden aplicar una corrección.</p>
+<p>El código ya existe, así que en esta fase Cline <b>revisa</b> cada tarea del plan en lugar de escribirla desde cero: comprueba las reglas, corre las pruebas y busca errores. Si encuentra algo real y lo arreglan, mejor: eso es evidencia de que validaron lo que hizo la IA.</p>
+<p><label for="tsel"><b>Elige la tarea:</b></label> <select id="tsel"></select></p>
+<div class="cmd"><pre class="prompt" id="p6"></pre><button class="copy" data-copy="p6">Copiar</button></div>
+<ul class="task" id="t6"></ul>
+<p>Si Cline propone un cambio que sí vale: pásalo a <b>Act</b>, aprueba cada edición, corre <code>npm test</code> y anota en el informe de esa tarea (<code>docs/informes/INFORME_Txx.md</code>) qué encontró y qué cambió.</p>
+</section>
+
+<section class="st" id="e8" data-t="Exportar">
+<div class="sh"><span class="n">8</span><h2>Guardar la evidencia</h2></div>
+<p class="who">Quién: quien hizo cada fase. Al terminar cada conversación, no al final de todo.</p>
+<ul class="task">
+<li><input type="checkbox" id="c8a"><label for="c8a">En Cline, botón <b>History</b> (ícono de reloj, arriba a la derecha) → abre la tarea. Si ves el botón de exportar, expórtala a Markdown y guárdala como <code>docs/cline/fase-1-conversacion.md</code> (y así cada fase).</label></li>
+<li><input type="checkbox" id="c8b"><label for="c8b">Si tu versión no muestra exportar: copia las preguntas y respuestas a ese mismo archivo, y toma capturas del chat en <code>docs/cline/img/</code>.</label></li>
+<li><input type="checkbox" id="c8c"><label for="c8c">Llena <code>docs/INTERACCIONES_CLINE.md</code>: en cada fase pega o enlaza la respuesta y escribe las correcciones que hicieron. En la tabla de la fase 6 una fila por tarea revisada.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e9" data-t="Commits">
+<div class="sh"><span class="n">9</span><h2>Commits de cada uno</h2></div>
+<p class="who">Quién: los dos. Un commit por fase terminada. Siempre <b>pull antes de empezar</b> y <b>push al terminar</b>, para no pisarse.</p>
+<div class="cmd"><pre>git pull
+git add docs/cline docs/INTERACCIONES_CLINE.md
+git commit -m "docs(cline): evidencia de la fase 2, matriz de actores"
+git push</pre></div>
+<p>Si <code>git push</code> dice <i>rejected</i>, es que el otro subió algo antes: haz <code>git pull</code> y vuelve a <code>git push</code>. Si sale un conflicto en <code>INTERACCIONES_CLINE.md</code>, abre el archivo en VS Code, elige <b>Accept Both Changes</b>, guarda, <code>git add</code> y <code>git commit</code>.</p>
+<h3>Fase 7: experimento de Cline con Git (lo pide el curso)</h3>
+<div class="cmd"><pre class="prompt" id="pgit">Revisa los cambios pendientes con git status y git diff. Propón un mensaje de commit en formato Conventional Commits que describa los cambios. Muéstrame el comando antes de ejecutarlo. No incluyas archivos .env ni carpetas node_modules. Después de que lo apruebe, haz el commit y el push a la rama actual.</pre><button class="copy" data-copy="pgit">Copiar</button></div>
+<ul class="task">
+<li><input type="checkbox" id="c9a"><label for="c9a">El compañero tiene al menos 3 commits suyos en GitHub (revisa en la pestaña <b>Commits</b> del repo).</label></li>
+<li><input type="checkbox" id="c9b"><label for="c9b">Probamos el prompt de Git en modo Act, aprobamos los comandos y anotamos el resultado en la sección "Fase 7" de <code>INTERACCIONES_CLINE.md</code>. Nunca aprueben <code>git push --force</code> ni algo que agregue <code>.env</code>.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e10" data-t="Exposición">
+<div class="sh"><span class="n">10</span><h2>Preparar la exposición (fase 8)</h2></div>
+<p class="who">Quién: los dos. El guion completo y las 15 capturas están en <code>docs/PRUEBAS_Y_VALIDACION.md</code>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parte</th><th>Quién</th><th>Qué mostrar</th><th>Min</th></tr></thead>
+<tbody>
+<tr><td>Problema y actores</td><td>Compañero</td><td>Análisis y matriz; los conflictos de permisos que resolvieron.</td><td>2</td></tr>
+<tr><td>Arquitectura y stack</td><td>Compañero</td><td>Por qué monolito modular y no microservicios; qué propuso Cline y qué le cuestionaron.</td><td>2</td></tr>
+<tr><td>Demo en vivo</td><td>Mau</td><td>Alumno solicita → docente autoriza → encargado entrega → devolución con daño → resolver → seguimiento.</td><td>4</td></tr>
+<tr><td>Permisos y pruebas</td><td>Mau</td><td>Alumno escribe <code>/usuarios</code> y vuelve al panel; <code>npm test</code> en verde; Postman carpeta "4. Permisos".</td><td>1</td></tr>
+<tr><td>Cline y Git</td><td>Los dos</td><td>Un error real que la IA cometió y cómo lo detectaron (zona horaria, ver INFORME_T10); historial de commits.</td><td>1</td></tr>
+</tbody></table></div>
+<ul class="task">
+<li><input type="checkbox" id="c10a"><label for="c10a">Ensayamos la demo una vez completa, con la base recién preparada (<code>npm run db:setup</code>).</label></li>
+<li><input type="checkbox" id="c10b"><label for="c10b">Importamos <code>postman/LabControl.postman_collection.json</code> en Postman y la corrimos completa (51 aserciones en verde).</label></li>
+<li><input type="checkbox" id="c10c"><label for="c10c">Cada uno puede explicar sin leer: qué es un JWT, qué hace <code>authorize()</code>, qué es una migración de Prisma y por qué la entrega usa una transacción.</label></li>
+<li><input type="checkbox" id="c10d"><label for="c10d">Día de la exposición: Docker abierto, <code>docker start labcontrol-db</code>, <code>npm run dev</code> corriendo antes de pasar.</label></li>
+</ul>
+</section>
+
+<section class="st" id="e11" data-t="Entregables">
+<div class="sh"><span class="n">✓</span><h2>Los 10 entregables del PDF</h2></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Evidencia</th><th>Archivo</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>1. Interacciones con Cline</td><td><code>docs/INTERACCIONES_CLINE.md</code> + <code>docs/cline/</code></td><td class="pend">Falta (estaciones 6 a 8)</td></tr>
+<tr><td>2. Matriz de actores</td><td><code>docs/matriz_actores.md</code></td><td class="ok">Listo</td></tr>
+<tr><td>3. Análisis del problema</td><td><code>docs/01_ANALISIS_PROBLEMA.md</code></td><td class="ok">Listo</td></tr>
+<tr><td>4. Arquitectura</td><td><code>docs/PROPUESTA_ARQUITECTURA.MD</code></td><td class="ok">Listo</td></tr>
+<tr><td>5. Stack tecnológico</td><td><code>docs/PROPUESTA_STACK.MD</code></td><td class="ok">Listo</td></tr>
+<tr><td>6. Plan de actuación</td><td><code>docs/PLAN_DESARROLLO.md</code></td><td class="ok">Listo</td></tr>
+<tr><td>7. Informes de ejecución</td><td><code>docs/informes/</code></td><td class="ok">Listo; agregar lo que encuentre Cline</td></tr>
+<tr><td>8. Repositorio</td><td>github.com/Mau7w7/labcontrol</td><td class="pend">Faltan commits del compañero</td></tr>
+<tr><td>9. Aplicación funcional</td><td>backend, frontend, base de datos</td><td class="ok">Listo</td></tr>
+<tr><td>10. Manual de instalación</td><td><code>README.md</code></td><td class="ok">Listo</td></tr>
+</tbody></table></div>
+<footer><p>Esta guía también está en el repo: <code>docs/GUIA_PENDIENTES.html</code> (ábrela con doble clic en tu navegador).</p></footer>
+</section>
+
+</main>
+</div></div>
+
+<script>
+{
+const FASES = [
+ {n:1, t:'Análisis del problema', who:'Compañero', file:'docs/cline/ANALISIS_PROBLEMA.md', cmp:'docs/01_ANALISIS_PROBLEMA.md',
+  p:'Actúa como un arquitecto de software y analista de sistemas con experiencia en el desarrollo de aplicaciones web empresariales. Vamos a desarrollar una aplicación web denominada LabControl, cuyo propósito es solucionar el siguiente problema: en los laboratorios de nuestra universidad se prestan laptops, proyectores, cables, herramientas y otros recursos, pero el control se lleva en libretas u hojas de cálculo. No se sabe con certeza qué equipos están disponibles, quién autorizó un préstamo, quién tiene cada equipo, cuándo debe devolverlo ni en qué estado regresó. Los actores son: Alumno (solicita préstamos y consulta sus solicitudes), Docente (autoriza solicitudes de alumnos), Encargado de laboratorio (entrega y recibe equipos) y Administrador (gestiona inventario y usuarios).\n\nAntes de proponer cualquier solución tecnológica, analiza el problema y genera: descripción formal del problema, objetivo general del sistema, objetivos específicos, alcance inicial del proyecto, requerimientos funcionales, requerimientos no funcionales, reglas de negocio y posibles riesgos del proyecto.\n\nNo leas la carpeta docs/ ni el código: queremos tu análisis independiente. No generes código todavía. Necesito revisar y aprobar el análisis antes de continuar.',
+  q:['¿Puso límites concretos (cuántos equipos por solicitud, cuántos días)? Si no, pídeselos.','¿Contempló qué pasa con un préstamo vencido o con un equipo que regresa dañado?','¿Separó el estado de la solicitud del estado físico del equipo?']},
+ {n:2, t:'Matriz de actores', who:'Compañero', file:'docs/cline/matriz_actores.md', cmp:'docs/matriz_actores.md',
+  p:'Con base en el análisis del problema que realizaste, construye una matriz de actores y responsabilidades. Identifica los actores principales y secundarios, sus responsabilidades, las operaciones que pueden realizar y los permisos que necesitan. Posteriormente, genera una matriz que relacione los actores con los módulos funcionales del sistema. Finalmente, identifica posibles conflictos de permisos o responsabilidades que debamos resolver antes del diseño de la arquitectura.\n\nNo leas la carpeta docs/ salvo docs/cline/. Guarda el resultado en docs/cline/matriz_actores.md.',
+  q:['¿Faltan actores? (el visitante que se registra, un coordinador)','¿Hay responsabilidades duplicadas entre Encargado y Administrador? ¿Es intencional?','¿Un alumno puede ver o cancelar la solicitud de otro alumno?','¿Cualquier docente autoriza cualquier solicitud o solo la que le dirigieron?','¿Quién cierra un préstamo? ¿Quién decide que un equipo está dañado?','¿Qué operaciones requieren autorización?']},
+ {n:3, t:'Arquitectura', who:'Compañero', file:'docs/cline/PROPUESTA_ARQUITECTURA.MD', cmp:'docs/PROPUESTA_ARQUITECTURA.MD',
+  p:'Actúa como arquitecto de software. Considerando los requerimientos, actores, responsabilidades y reglas de negocio identificados, propón tres alternativas de arquitectura para desarrollar LabControl: arquitectura monolítica modular, arquitectura cliente-servidor organizada por capas y arquitectura basada en microservicios.\n\nPara cada alternativa describe: funcionamiento general, componentes principales, comunicación entre componentes, ventajas y desventajas, complejidad de implementación, posibilidades de crecimiento y necesidades de infraestructura.\n\nFinalmente, recomienda una arquitectura considerando que somos estudiantes y contamos con un tiempo limitado para desarrollar el proyecto. Incluye un diagrama de arquitectura utilizando Mermaid. No generes código todavía. No leas la carpeta docs/ salvo docs/cline/. Guarda esta propuesta en docs/cline/PROPUESTA_ARQUITECTURA.MD',
+  q:['Si propone microservicios: ¿qué servicios necesitamos realmente y qué datos maneja cada uno?','¿Cómo se comunicarían? ¿Qué pasa si uno se cae? ¿Hace falta un API Gateway?','Argumento clave: una entrega cambia la solicitud, los equipos y el historial a la vez. En un monolito es una sola transacción; con microservicios serían transacciones distribuidas. ¿Vale la pena?']},
+ {n:4, t:'Stack tecnológico', who:'Mau', file:'docs/cline/PROPUESTA_STACK.MD', cmp:'docs/PROPUESTA_STACK.MD',
+  p:'Con base en la arquitectura seleccionada, propón un stack tecnológico completo para el desarrollo de LabControl. Evalúa las siguientes tecnologías: Backend: Node.js con Express o NestJS, o Spring Boot. Persistencia: MySQL o PostgreSQL. ORM: Prisma o Spring Data JPA. Frontend: React, Vue o JavaScript. Seguridad: autenticación y autorización mediante JWT cuando corresponda. Infraestructura: Docker y, si se justifica, Kubernetes.\n\nPara cada tecnología explica su función, ventajas, desventajas y justificación de uso. Presenta la propuesta final en una tabla e identifica cómo se integrarán las tecnologías. Incluye versiones concretas.\n\nNo leas la carpeta docs/ salvo docs/cline/ ni los package.json. Guarda esta propuesta en docs/cline/PROPUESTA_STACK.MD. No generes código hasta que autoricemos el stack tecnológico.',
+  q:['¿Dio versiones concretas? Verifica en npmjs.com que existan y sean estables (a nosotros la etiqueta "latest" de Prisma nos dio una versión candidata; fijamos la 6.19).','¿Justificó Docker solo para la base de datos o quiso meter todo en contenedores?','¿Mencionó Kubernetes como necesario? Para este tamaño no lo es.']},
+ {n:5, t:'Plan de desarrollo', who:'Mau', file:'docs/cline/PLAN_DESARROLLO.md', cmp:'docs/PLAN_DESARROLLO.md',
+  p:'Hemos revisado y aprobado el análisis, la matriz de actores, la arquitectura y el stack tecnológico. Ahora necesito que generes un plan de actuación para desarrollar el proyecto. Divide el desarrollo en fases y tareas específicas. Para cada tarea indica: identificador, descripción, archivos que deberán crearse o modificarse, dependencias con otras tareas, resultado esperado, criterios para considerar terminada la tarea y pruebas que deberán realizarse.\n\nOrganiza las actividades considerando primero la base de datos y el backend, posteriormente el frontend y finalmente la integración. Guarda el documento en docs/cline/PLAN_DESARROLLO.md. No leas docs/ salvo docs/cline/. No ejecutes todavía ninguna tarea. Primero necesito revisar y aprobar el plan.',
+  q:['¿Corresponde a la arquitectura aprobada?','¿Hay tareas innecesarias?','¿Las tareas son pequeñas y verificables?','¿Hay estrategia de integración frontend–backend?','¿Están contempladas las pruebas?']},
+];
+const TAREAS = [
+ ['T01','Configuración del proyecto','backend/src/app.js, server.js, config, middlewares/errorHandler.js','RNF07'],
+ ['T02','Base de datos','backend/prisma/schema.prisma y seed.js','RNF05'],
+ ['T03','Autenticación y usuarios','backend/src/modules/auth, modules/usuarios, middlewares/auth.js','RN15, RN16, RNF01'],
+ ['T04','Catálogo e inventario','backend/src/modules/equipos, modules/catalogo','RN05, RN13'],
+ ['T05','Solicitudes y autorización','backend/src/modules/solicitudes','RN01 a RN07, RN12'],
+ ['T06','Entregas y devoluciones','backend/src/modules/prestamos','RN08 a RN10'],
+ ['T07','Daños, historial y panel','backend/src/modules/danos, historial, panel','RN11, RN14'],
+ ['T08-T09','Frontend','frontend/src (pages, components, api)','la matriz de actores (qué ve cada rol)'],
+ ['T10','Integración','backend/src/app.js, frontend/vite.config.js, backend/src/utils/fechas.js','RNF03, RNF08'],
+ ['T11','Pruebas y Postman','backend/tests, postman/','todas las reglas RN01 a RN16'],
+];
+const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+document.getElementById('fases').innerHTML = FASES.map((f) => `
+ <h3>Fase ${f.n}. ${f.t} <span style="font-weight:500;color:var(--soft)">· ${f.who}</span></h3>
+ <div class="cmd"><pre class="prompt" id="pf${f.n}">${esc(f.p)}</pre><button class="copy" data-copy="pf${f.n}">Copiar</button></div>
+ <p><b>Cuestiónenlo antes de aceptar:</b></p>
+ <ul class="q">${f.q.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+ <ul class="task">
+  <li><input type="checkbox" id="f${f.n}a"><label for="f${f.n}a">Prompt enviado en modo Plan; hice al menos una repregunta o corrección.</label></li>
+  <li><input type="checkbox" id="f${f.n}b"><label for="f${f.n}b">Cline guardó <code>${f.file}</code> (si lo pidió en Plan, cambia a Act solo para guardar y aprueba).</label></li>
+  <li><input type="checkbox" id="f${f.n}c"><label for="f${f.n}c">Comparé con <code>${f.cmp}</code> y anoté coincidencias, errores y decisión en <code>INTERACCIONES_CLINE.md</code>.</label></li>
+  <li><input type="checkbox" id="f${f.n}d"><label for="f${f.n}d">Exporté la conversación y hice commit + push (estaciones 8 y 9).</label></li>
+ </ul>`).join('');
+
+const sel = document.getElementById('tsel');
+sel.innerHTML = TAREAS.map((t, i) => `<option value="${i}">${t[0]} · ${t[1]}</option>`).join('');
+const p6 = document.getElementById('p6');
+const pintaP6 = () => {
+  const [id, nom, rutas, reglas] = TAREAS[sel.value];
+  p6.textContent = `Revisa la implementación de la tarea ${id} (${nom}) del documento docs/PLAN_DESARROLLO.md. Los archivos están en ${rutas}.\n\nAntes de opinar: revisa la estructura del proyecto, las dependencias y los archivos de la tarea. Después comprueba que la implementación cumple ${reglas} de docs/01_ANALISIS_PROBLEMA.md, ejecuta npm test (desde la raíz del proyecto) e indica:\n1. Si encontraste errores, casos no cubiertos o riesgos de seguridad, con el archivo y la línea.\n2. Qué pruebas faltarían.\n3. Si algo no corresponde con la arquitectura aprobada.\n\nNo modifiques archivos sin mi autorización. Al final genera un breve informe en Markdown.`;
+};
+sel.addEventListener('change', pintaP6);
+pintaP6();
+document.getElementById('t6').innerHTML = TAREAS.map((t) => `<li><input type="checkbox" id="r${t[0]}"><label for="r${t[0]}">Revisé ${t[0]} · ${t[1]} y anoté el resultado en la tabla de la fase 6.</label></li>`).join('');
+
+const secs = [...document.querySelectorAll('section.st')];
+document.getElementById('idx').innerHTML = secs.map((s, i) => `<a href="#${s.id}">${i < 10 ? i + 1 + '. ' : ''}${s.dataset.t}</a>`).join('');
+document.getElementById('route').innerHTML = secs.slice(0, 10).map((s, i) => `<li><a href="#${s.id}" id="r-${s.id}"><span>${i + 1}</span>${s.dataset.t}</a></li>`).join('');
+
+const KEY = 'labcontrol.guia.v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
+const boxes = [...document.querySelectorAll('.task input[type=checkbox]')];
+const pinta = () => {
+  let on = 0;
+  for (const b of boxes) { b.closest('li').classList.toggle('on', b.checked); if (b.checked) on++; }
+  const pct = Math.round(on / boxes.length * 100);
+  document.getElementById('pct').textContent = pct + ' %';
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('cnt').textContent = `${on} de ${boxes.length} pasos`;
+  for (const s of secs.slice(0, 10)) {
+    const bs = [...s.querySelectorAll('.task input')];
+    document.getElementById('r-' + s.id).classList.toggle('done', bs.length > 0 && bs.every((b) => b.checked));
+  }
+};
+for (const b of boxes) {
+  b.checked = !!saved[b.id];
+  b.addEventListener('change', () => {
+    saved[b.id] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* sin almacenamiento */ }
+    pinta();
+  });
+}
+pinta();
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy');
+  if (!btn) return;
+  const txt = document.getElementById(btn.dataset.copy).textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    btn.textContent = 'Copiado';
+  } catch {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById(btn.dataset.copy));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = 'Seleccionado: Ctrl+C';
+  }
+  setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+});
+for (const pre of document.querySelectorAll('pre:not(.prompt)')) {
+  const id = 'cmd' + Math.random().toString(36).slice(2, 8);
+  pre.id = id;
+  const b = document.createElement('button');
+  b.className = 'copy'; b.dataset.copy = id; b.textContent = 'Copiar';
+  pre.parentElement.appendChild(b);
+}
+}
+</script>
+</body>
+</html>
